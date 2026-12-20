@@ -1,0 +1,105 @@
+/* GLOBAL */
+
+/* Font */
+@font-face {
+    font-family: 'Special Elite';
+    src: url('../assets/fonts/SpecialElite-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Design tokens */
+:root {
+    --paper: #F1EEE8;
+    --ink: #1A1A22;
+    --line: 1.5px solid var(--ink);
+    --font-type: 'Special Elite', 'Courier New', monospace;
+    --corner-gap: 1.5rem;
+    --paper-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.38' numOctaves='2' seed='4' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23EEEBE5' surfaceScale='0.3' diffuseConstant='1.13'%3E%3CfeDistantLight azimuth='50' elevation='66'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* Base elements */
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-type);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.defs {
+    position: absolute;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* The paper: a lit relief drawn once behind everything */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--paper-image) 0 0 / 100% 100%;
+}
+
+/* Text in the corners of the paper */
+.corner {
+    position: fixed;
+    bottom: var(--corner-gap);
+    z-index: 10;
+    margin: 0;
+    font-size: clamp(12px, 1.2vw, 15px);
+}
+
+.corner-left {
+    left: var(--corner-gap);
+}
+
+.corner-right {
+    right: var(--corner-gap);
+}
+
+/* Typewriter text */
+.typewriter-rest {
+    visibility: hidden;
+}
+
+.is-typing .typewriter-typed::after {
+    content: '_';
+    display: inline-block;
+    width: 0;
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}

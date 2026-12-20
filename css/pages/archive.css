@@ -1,0 +1,51 @@
+/* ARCHIVE */
+
+#sheet {
+    container-type: inline-size;
+    display: grid;
+    gap: 2.5rem;
+    padding: 8svh 6vw 14svh;
+}
+
+.contact-row {
+    --cell: calc(100cqw / var(--columns));
+}
+
+.contact-row .strip-frame {
+    aspect-ratio: 3 / 2;
+    cursor: pointer;
+}
+
+/* Every photograph fills its frame; the full image shows in the viewer */
+.contact-row img {
+    object-fit: cover;
+    mix-blend-mode: multiply;
+}
+
+/* Full-size viewer */
+#viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 1rem;
+    background: var(--paper-image) 0 0 / 100% 100%, var(--paper);
+    cursor: pointer;
+}
+
+#viewer[hidden] {
+    display: none;
+}
+
+#viewerImage {
+    max-width: 90vw;
+    max-height: 82svh;
+    mix-blend-mode: multiply;
+}
+
+#viewerCaption {
+    margin: 0;
+    font-size: 14px;
+}

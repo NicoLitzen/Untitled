@@ -1,0 +1,243 @@
+/* HOME */
+
+/* Title */
+#titleStage {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1.5rem;
+    height: 100svh;
+    text-align: center;
+}
+
+#titleLine {
+    margin: 0;
+    min-height: 1.1em;
+    font-size: clamp(52px, 11vw, 160px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+#coordinateLine {
+    margin: 0;
+    min-height: 1.6em;
+    font-size: clamp(14px, 2vw, 26px);
+}
+
+#scrollHint {
+    margin: 3rem 0 0;
+    min-height: 1.6em;
+    font-size: clamp(12px, 1.3vw, 16px);
+    opacity: 0.55;
+}
+
+/* Film strip */
+#film {
+    position: relative;
+}
+
+#filmPin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 100svh;
+    overflow: hidden;
+}
+
+#filmWindow {
+    width: 100%;
+    overflow: hidden;
+    filter: url(#wave);
+}
+
+#filmStrip {
+    --cell: 72vw;
+    transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+    will-change: transform;
+}
+
+#filmStrip .strip-cell {
+    opacity: 0.35;
+    transition: opacity 0.45s;
+}
+
+#filmStrip .strip-cell.is-current {
+    opacity: 1;
+}
+
+/* Map: one column on narrow screens (mobile first) */
+#map {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 2rem;
+    min-height: 100svh;
+    padding: 6svh 4vw;
+    box-sizing: border-box;
+}
+
+#mapSvg {
+    --label-size: 24px;
+    height: 72svh;
+    width: auto;
+    max-width: 100%;
+    overflow: visible;
+}
+
+.map-outline {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+}
+
+.map-grid {
+    stroke: var(--ink);
+    stroke-width: 0.6;
+    opacity: 0.15;
+}
+
+.map-tick {
+    fill: var(--ink);
+    font-size: 13px;
+    opacity: 0.5;
+}
+
+.place {
+    cursor: pointer;
+    outline: none;
+}
+
+.place-hit {
+    fill: transparent;
+}
+
+.place-dot {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 1.6;
+}
+
+.place-leader {
+    stroke: var(--ink);
+    stroke-width: 0.8;
+    opacity: 0.5;
+}
+
+/* A ring in the paper colour keeps map lines from running through the text */
+.place-label {
+    fill: var(--ink);
+    font-size: var(--label-size, 19px);
+    paint-order: stroke;
+    stroke: var(--paper);
+    stroke-width: 6px;
+    stroke-linejoin: round;
+}
+
+.place.is-selected .place-dot {
+    fill: var(--ink);
+}
+
+.place.is-selected .place-label,
+.place:focus-visible .place-label {
+    text-decoration: underline;
+}
+
+/* Text beside the map */
+#placeName {
+    margin: 0 0 1rem;
+    font-size: clamp(16px, 1.6vw, 22px);
+}
+
+#placeNote {
+    margin: 0 0 2rem;
+    max-width: 28ch;
+    font-size: clamp(14px, 1.3vw, 17px);
+}
+
+#mapHint {
+    margin: 0;
+    font-size: clamp(12px, 1.2vw, 15px);
+    opacity: 0.55;
+}
+
+/* Photos: small pieces of film, equal in size */
+#gallery {
+    --columns: 2;
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    gap: 1.2rem;
+    align-content: start;
+    width: 100%;
+}
+
+.gallery-cell {
+    --cell: calc((100cqw - (var(--columns) - 1) * 1.2rem) / var(--columns));
+    border-right: var(--line);
+    mix-blend-mode: multiply;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+}
+
+.gallery-cell.is-shown {
+    opacity: 1;
+}
+
+.gallery-cell .strip-frame {
+    aspect-ratio: 3 / 2;
+}
+
+.gallery-cell img {
+    object-fit: cover;
+    filter: contrast(0.92) brightness(1.06);
+}
+
+/* From 800px: three columns (photos, map, text) and a larger film strip */
+@media only screen and (min-width: 800px) {
+    #filmStrip {
+        --cell: min(34vw, 60svh);
+    }
+
+    #map {
+        grid-template-columns: 1.3fr auto 0.9fr;
+        justify-items: stretch;
+        align-items: center;
+        gap: 3vw;
+    }
+
+    #mapSvg {
+        --label-size: 19px;
+        grid-column: 2;
+        grid-row: 1;
+        height: 88svh;
+    }
+
+    #caption {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    #gallery {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        max-width: calc(var(--columns) * 28svh);
+        height: 88svh;
+    }
+
+    .place:hover .place-label {
+        text-decoration: underline;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #filmWindow {
+        filter: none;
+    }
+
+    #filmStrip {
+        transition: none;
+    }
+}

@@ -1,0 +1,141 @@
+{
+  "size": 640,
+  "baseline": 560,
+  "frames": [
+    {
+      "id": "walk-01",
+      "file": "assets/frames/walk-01.webp",
+      "phase": "walk"
+    },
+    {
+      "id": "walk-02",
+      "file": "assets/frames/walk-02.webp",
+      "phase": "walk"
+    },
+    {
+      "id": "walk-03",
+      "file": "assets/frames/walk-03.webp",
+      "phase": "walk"
+    },
+    {
+      "id": "walk-04",
+      "file": "assets/frames/walk-04.webp",
+      "phase": "walk"
+    },
+    {
+      "id": "walk-05",
+      "file": "assets/frames/walk-05.webp",
+      "phase": "walk"
+    },
+    {
+      "id": "walk-06",
+      "file": "assets/frames/walk-06.webp",
+      "phase": "walk"
+    },
+    {
+      "id": "stop-01",
+      "file": "assets/frames/stop-01.webp",
+      "phase": "stop"
+    },
+    {
+      "id": "stop-02",
+      "file": "assets/frames/stop-02.webp",
+      "phase": "stop"
+    },
+    {
+      "id": "stop-03",
+      "file": "assets/frames/stop-03.webp",
+      "phase": "stop"
+    },
+    {
+      "id": "stop-04",
+      "file": "assets/frames/stop-04.webp",
+      "phase": "stop"
+    },
+    {
+      "id": "stop-05",
+      "file": "assets/frames/stop-05.webp",
+      "phase": "stop"
+    },
+    {
+      "id": "stop-06",
+      "file": "assets/frames/stop-06.webp",
+      "phase": "stop"
+    },
+    {
+      "id": "stop-07",
+      "file": "assets/frames/stop-07.webp",
+      "phase": "stop"
+    },
+    {
+      "id": "pickup-01",
+      "file": "assets/frames/pickup-01.webp",
+      "phase": "pickup"
+    },
+    {
+      "id": "pickup-02",
+      "file": "assets/frames/pickup-02.webp",
+      "phase": "pickup"
+    },
+    {
+      "id": "pickup-03",
+      "file": "assets/frames/pickup-03.webp",
+      "phase": "pickup"
+    },
+    {
+      "id": "pickup-04",
+      "file": "assets/frames/pickup-04.webp",
+      "phase": "pickup"
+    },
+    {
+      "id": "pickup-05",
+      "file": "assets/frames/pickup-05.webp",
+      "phase": "pickup"
+    },
+    {
+      "id": "pickup-06",
+      "file": "assets/frames/pickup-06.webp",
+      "phase": "pickup"
+    },
+    {
+      "id": "pickup-07",
+      "file": "assets/frames/pickup-07.webp",
+      "phase": "pickup"
+    },
+    {
+      "id": "pickup-08",
+      "file": "assets/frames/pickup-08.webp",
+      "phase": "pickup"
+    },
+    {
+      "id": "leave-01",
+      "file": "assets/frames/leave-01.webp",
+      "phase": "leave"
+    },
+    {
+      "id": "leave-02",
+      "file": "assets/frames/leave-02.webp",
+      "phase": "leave"
+    },
+    {
+      "id": "leave-03",
+      "file": "assets/frames/leave-03.webp",
+      "phase": "leave"
+    },
+    {
+      "id": "leave-04",
+      "file": "assets/frames/leave-04.webp",
+      "phase": "leave"
+    },
+    {
+      "id": "leave-05",
+      "file": "assets/frames/leave-05.webp",
+      "phase": "leave"
+    },
+    {
+      "id": "leave-06",
+      "file": "assets/frames/leave-06.webp",
+      "phase": "leave"
+    }
+  ]
+}

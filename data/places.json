@@ -1,0 +1,68 @@
+[
+    {
+        "id": "bangkok",
+        "name": "Bangkok",
+        "lat": 13.7563,
+        "lon": 100.5018,
+        "label": {
+            "dx": 28,
+            "dy": -10
+        },
+        "note": "The heat arrives before anything else, and the city never lowers its voice. Gold leaf and rust hang side by side, and the same light falls on both. Everything is offered at once, and nothing is offered twice. A place to see once, completely."
+    },
+    {
+        "id": "chiang-mai",
+        "name": "Chiang Mai",
+        "lat": 18.7883,
+        "lon": 98.9853,
+        "label": {
+            "dx": 28,
+            "dy": -10
+        },
+        "note": "The day moves here at the speed of a held breath. Morning comes in slowly, gold at the edges, and the streets answer in a whisper. Nothing hurries, and nothing is missed. A city that could hold a whole year without strain."
+    },
+    {
+        "id": "koh-tao",
+        "name": "Koh Tao",
+        "lat": 10.0956,
+        "lon": 99.8404,
+        "label": {
+            "dx": 70,
+            "dy": -34
+        },
+        "note": "Jungle slips into the sea without a seam, and the light does the rest. Days dissolve into salt, light and the long hum of evening. It is hard to say where the island ends and the feeling begins. Long after leaving, it remains the place the mind returns to."
+    },
+    {
+        "id": "koh-phangan",
+        "name": "Koh Phangan",
+        "lat": 9.75,
+        "lon": 100.0333,
+        "label": {
+            "dx": 70,
+            "dy": 0
+        },
+        "note": "Warmth gathers here, in the air, in the water, in the faces that turn toward you. The island is made of small encounters, each one brighter than it needs to be. At evening the beach becomes a pulse of light and music, and by morning it is a still, bright shore again. A place that leaves a glow behind."
+    },
+    {
+        "id": "koh-samui",
+        "name": "Koh Samui",
+        "lat": 9.512,
+        "lon": 100.0136,
+        "label": {
+            "dx": 70,
+            "dy": 34
+        },
+        "note": "Palm, sand and a bright, orderly sea. The island is beautiful the way a postcard is beautiful. The world you left waits on every corner, only sunnier. Easy to enjoy, and easy to leave."
+    },
+    {
+        "id": "koh-samet",
+        "name": "Koh Samet",
+        "lat": 12.5667,
+        "lon": 101.45,
+        "label": {
+            "dx": 28,
+            "dy": -10
+        },
+        "note": "Small enough to hold in one look, and still it surprises, again and again. Pale sand, warm stone, a horizon always within reach. Nothing is missing and nothing is extra, and the heart settles at once. Loved quickly, and without needing a reason."
+    }
+]
