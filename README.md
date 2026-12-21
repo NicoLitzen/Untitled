@@ -1,75 +1,38 @@
 # Untitled
 
-A quiet diary from a backpacking trip through Thailand. Ink on paper: a title written letter by letter,
-a film strip that plays as you scroll, an ink-drawn map with real coordinates, and an archive of photographs.
+An editorial travel diary from a backpacking journey through Thailand, designed with the restraint of ink on paper. Features a letter-by-letter typed title, a scroll-driven film strip, a coordinate-projected map, and a contact-sheet photograph archive.
 
-Plain HTML, CSS, JavaScript and JSON. No build step, no dependencies.
+Built with vanilla HTML, CSS, JavaScript, and JSON—no build step, no runtime dependencies.
+
+## Features
+
+- **Typewriter Title:** Renders the heading and coordinates sequentially via `js/components/title.js` and `js/shared/typewriter.js`.
+- **Scroll-Driven Film Strip:** Dynamically generates a sequence of illustrated frames from `data/frames.json` synced to scroll position (`js/components/film.js`).
+- **Projected Vector Map:** Maps `data/thailand.geojson` and location markers from `data/places.json` using a single projection function so outlines, gridlines, and coordinates stay precisely aligned (`js/components/map.js`).
+- **Photograph Archive:** Displays `data/photos.json` as a clean contact sheet (`archive.html`, `js/pages/archive.js`).
 
 ## Pages
 
-| Page | File | Content |
+| Page | Entry Point | Description |
 | --- | --- | --- |
-| Start | `index.html` | Typed title, film strip driven by scroll, map |
-| Archive | `archive.html` | All photographs as a contact sheet |
+| Home | `index.html` | Typed title, scroll-driven film strip, and projected map |
+| Archive | `archive.html` | Complete photographic archive arranged as a contact sheet |
 
-## How it works
+## Getting Started
 
-- **Title:** `js/components/title.js` types the title and coordinates with `js/shared/typewriter.js`.
-- **Film strip:** `js/components/film.js` builds the strip from `data/frames.json`. The scroll position decides which frame is shown.
-- **Map:** `js/components/map.js` projects `data/thailand.geojson` and every place in `data/places.json`
-  with one function, so outline, grid and places always line up. Coordinates are written as text, not buttons.
-- **Archive:** `js/pages/archive.js` builds a contact sheet from `data/photos.json`.
+Because the site loads JSON data via `fetch`, it must be served over HTTP rather than opened directly from the file system.
 
-## Run locally
+1. Open the repository folder in **Visual Studio Code**.
+2. Install the **Live Server** extension.
+3. Right-click `index.html` and select **Open with Live Server**.
 
-1. Open the folder in Visual Studio Code.
-2. Install the extension **Live Server**.
-3. Right-click `index.html` and choose **Open with Live Server**.
+## Project Structure
 
-The pages load JSON with `fetch`, so opening the files by double-click does not work.
-
-## Folder structure
-
-```
+```text
 .
-├─ index.html, archive.html
-├─ css/              base.css, components/strip.css, pages/
-├─ js/               shared/, components/, pages/
-├─ data/             site.json, frames.json, places.json, photos.json, thailand.geojson
-├─ assets/           frames/, source-sheets/, photos/, fonts/
-└─ tools/            slice_frames.py
-```
-
-## Adding content
-
-**A place:** add an object to `data/places.json` with `id`, `name`, `lat`, `lon`, `label` (`dx`, `dy`) and `note`.
-
-**A photograph:** put a web-sized JPG in `assets/photos/` (lowercase file names, no EXIF data) and add it to
-`data/photos.json`. Set `place` to a place `id` to show it on the map.
-
-## Rebuilding the film strip frames
-
-```
-pip install pillow numpy scipy
-python tools/slice_frames.py
-```
-
-The script cuts each sheet in `assets/source-sheets/`, aligns every drawing to the same ground line,
-makes the white background transparent and rewrites `data/frames.json`.
-
-## Deploy
-
-GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root. All paths are relative.
-
-## Credits
-
-- Code conventions follow my earlier coursework (`leo.css`, `leoprojekt.js`): grouped CSS sections,
-  arrow functions and JSON-driven rendering.
-- Map outline: Natural Earth (public domain). Font: Courier Prime (OFL). See `THIRD-PARTY.md`.
-- Film strip drawings: generated with Gemini, then cut, aligned and recolored with `tools/slice_frames.py`.
-- Photographs and texts: © Nicolitsen.
-
-## License
-
-Source code: MIT, see `LICENSE`.
-Photographs, texts and illustrations are not covered by the MIT license. All rights reserved.
+├── index.html, archive.html
+├── css/              # base.css, components/strip.css, pages/
+├── js/               # shared/, components/, pages/
+├── data/             # site.json, frames.json, places.json, photos.json, thailand.geojson
+├── assets/           # frames/, source-sheets/, photos/, fonts/
+└── tools/            # slice_frames.py

@@ -1,3 +1,5 @@
+import { createStripCell } from '../shared/strip.js';
+
 const filmSection = document.getElementById('film');
 const filmWindow = document.getElementById('filmWindow');
 const filmStrip = document.getElementById('filmStrip');
@@ -33,34 +35,6 @@ const buildTimeline = (frames) => {
         getPhase('leave'),
         repeat(walk, WALK_CYCLES_AFTER)
     );
-};
-
-const createBand = (position) => {
-    const band = document.createElement('div');
-    band.classList.add('strip-band', 'strip-band-' + position);
-    return band;
-};
-
-/* Creates one film cell with perforation, picture and frame number */
-const createCell = (frame, number) => {
-    const cell = document.createElement('div');
-    cell.classList.add('strip-cell');
-
-    const view = document.createElement('div');
-    view.classList.add('strip-frame');
-
-    const image = document.createElement('img');
-    image.src = frame.file;
-    image.alt = '';
-    image.decoding = 'async';
-
-    const label = document.createElement('span');
-    label.classList.add('strip-number');
-    label.textContent = String(number).padStart(3, '0');
-
-    view.append(image, label);
-    cell.append(createBand('top'), view, createBand('bottom'));
-    return cell;
 };
 
 /* Glides the strip so the chosen frame is in the middle */
@@ -106,7 +80,7 @@ const handleResize = () => {
 
 export const buildFilm = (frames) => {
     buildTimeline(frames).forEach((frame, index) => {
-        const cell = createCell(frame, index + 1);
+        const cell = createStripCell({ file: frame.file, number: index + 1 });
         cells.push(cell);
         filmStrip.append(cell);
     });

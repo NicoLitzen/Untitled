@@ -66,12 +66,11 @@
     opacity: 1;
 }
 
-/* Map: one column on narrow screens (mobile first) */
+/* Map: one column on narrow screens (mobile first): map, then text, then photos */
 #map {
     display: grid;
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
     min-height: 100svh;
     padding: 6svh 4vw;
     box-sizing: border-box;
@@ -79,9 +78,9 @@
 
 #mapSvg {
     --label-size: 24px;
-    height: 72svh;
-    width: auto;
-    max-width: 100%;
+    width: 100%;
+    height: auto;
+    max-height: 80svh;
     overflow: visible;
 }
 
@@ -144,33 +143,42 @@
     text-decoration: underline;
 }
 
-/* Text beside the map */
+/* Text and photos belong together */
+#details {
+    display: grid;
+    gap: 1.5rem;
+}
+
+/* The text keeps a minimum height so the page length does not change with the text */
+#caption {
+    min-height: 20rem;
+}
+
+#mapHint {
+    margin: 0 0 1rem;
+    font-size: clamp(12px, 1.2vw, 15px);
+    opacity: 0.55;
+}
+
 #placeName {
     margin: 0 0 1rem;
     font-size: clamp(16px, 1.6vw, 22px);
 }
 
 #placeNote {
-    margin: 0 0 2rem;
-    max-width: 28ch;
+    margin: 0;
+    max-width: 36ch;
     font-size: clamp(14px, 1.3vw, 17px);
 }
 
-#mapHint {
-    margin: 0;
-    font-size: clamp(12px, 1.2vw, 15px);
-    opacity: 0.55;
-}
-
-/* Photos: small pieces of film, equal in size */
+/* Photos: small pieces of film, equal in size, in a gallery that always has the same height */
 #gallery {
     --columns: 2;
     container-type: inline-size;
     display: grid;
-    grid-template-columns: repeat(var(--columns), 1fr);
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
     gap: 1.2rem;
     align-content: start;
-    width: 100%;
 }
 
 .gallery-cell {
@@ -185,6 +193,10 @@
     opacity: 1;
 }
 
+.gallery-cell.is-empty {
+    visibility: hidden;
+}
+
 .gallery-cell .strip-frame {
     aspect-ratio: 3 / 2;
 }
@@ -194,41 +206,66 @@
     filter: contrast(0.92) brightness(1.06);
 }
 
-/* From 800px: three columns (photos, map, text) and a larger film strip */
+/* From 800px (tablets): the map on the left, text and photos on the right */
 @media only screen and (min-width: 800px) {
     #filmStrip {
         --cell: min(34vw, 60svh);
     }
 
     #map {
-        grid-template-columns: 1.3fr auto 0.9fr;
-        justify-items: stretch;
+        grid-template-columns: auto minmax(0, 1fr);
         align-items: center;
-        gap: 3vw;
+        column-gap: 4vw;
     }
 
     #mapSvg {
         --label-size: 19px;
-        grid-column: 2;
-        grid-row: 1;
-        height: 88svh;
+        width: auto;
+        height: min(88svh, 66vw);
+        max-height: none;
     }
 
-    #caption {
-        grid-column: 3;
+    #gallery {
+        max-width: calc(var(--columns) * 14rem);
+    }
+
+    .place:hover .place-label {
+        text-decoration: underline;
+    }
+}
+
+/* From 1200px: photos, map and text side by side, the map exactly in the middle */
+@media only screen and (min-width: 1200px) {
+    #map {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 3vw;
+    }
+
+    #mapSvg {
+        grid-column: 2;
         grid-row: 1;
+        height: min(88svh, 49vw);
+    }
+
+    #details {
+        display: contents;
     }
 
     #gallery {
         grid-column: 1;
         grid-row: 1;
-        justify-self: start;
-        max-width: calc(var(--columns) * 28svh);
-        height: 88svh;
+        align-self: start;
+        justify-self: end;
+        width: 100%;
+        max-width: calc(var(--columns) * 16rem);
     }
 
-    .place:hover .place-label {
-        text-decoration: underline;
+    #caption {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: start;
+        justify-self: start;
+        min-height: 0;
     }
 }
 

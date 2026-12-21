@@ -16,7 +16,6 @@
     --line: 1.5px solid var(--ink);
     --font-type: 'Special Elite', 'Courier New', monospace;
     --corner-gap: 1.5rem;
-    --paper-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.38' numOctaves='2' seed='4' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23EEEBE5' surfaceScale='0.3' diffuseConstant='1.13'%3E%3CfeDistantLight azimuth='50' elevation='66'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
 }
 
 /* Base elements */
@@ -59,14 +58,19 @@ button {
     clip-path: inset(50%);
 }
 
-/* The paper: a lit relief drawn once behind everything */
+/* The paper is drawn once, fixed behind everything */
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: var(--paper-image) 0 0 / 100% 100%;
+}
+
+/* The same paper behind the page and behind the photograph viewer */
+body::before,
+#viewer {
+    background: url('../assets/paper.svg') 0 0 / 100% 100%, var(--paper);
 }
 
 /* Text in the corners of the paper */

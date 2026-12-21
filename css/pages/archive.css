@@ -22,7 +22,7 @@
     mix-blend-mode: multiply;
 }
 
-/* Full-size viewer */
+/* Full-size viewer (the paper behind it is set in base.css) */
 #viewer {
     position: fixed;
     inset: 0;
@@ -31,7 +31,6 @@
     place-items: center;
     align-content: center;
     gap: 1rem;
-    background: var(--paper-image) 0 0 / 100% 100%, var(--paper);
     cursor: pointer;
 }
 

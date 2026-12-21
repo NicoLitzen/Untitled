@@ -1,4 +1,5 @@
 import { loadJson } from '../shared/data.js';
+import { createStripCell } from '../shared/strip.js';
 
 const sheet = document.getElementById('sheet');
 const viewer = document.getElementById('viewer');
@@ -16,39 +17,27 @@ const getColumns = () => {
     if (window.innerWidth < 1000) {
         return 3;
     }
+    if (window.innerWidth < 1400) {
+        return 4;
+    }
     return 5;
 };
 
 const formatNumber = (index) => String(index + 1).padStart(3, '0');
 
-const createBand = (position) => {
-    const band = document.createElement('div');
-    band.classList.add('strip-band', 'strip-band-' + position);
-    return band;
-};
-
-/* One photograph as a frame on the contact sheet */
+/* One photograph as a frame on the contact sheet; the frame is a button that opens the viewer */
 const createFrame = (photo, index) => {
-    const cell = document.createElement('div');
-    cell.classList.add('strip-cell');
-
-    const frame = document.createElement('button');
-    frame.classList.add('strip-frame');
+    const cell = createStripCell({
+        file: photo.file,
+        alt: photo.title || '',
+        number: index + 1,
+        tag: 'button',
+        lazy: true,
+        removeOnError: true
+    });
+    const frame = cell.querySelector('.strip-frame');
     frame.setAttribute('aria-label', 'Open photograph ' + formatNumber(index));
     frame.addEventListener('click', () => openViewer(index));
-
-    const image = document.createElement('img');
-    image.alt = photo.title || '';
-    image.loading = 'lazy';
-    image.addEventListener('error', () => cell.remove());
-    image.src = photo.file;
-
-    const number = document.createElement('span');
-    number.classList.add('strip-number');
-    number.textContent = formatNumber(index);
-
-    frame.append(image, number);
-    cell.append(createBand('top'), frame, createBand('bottom'));
     return cell;
 };
 

@@ -1,17 +1,18 @@
 import { typeText } from '../shared/typewriter.js';
 import { formatCoordinate } from '../shared/coordinates.js';
+import { createStripCell } from '../shared/strip.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const MAP_HEIGHT = 1000;
 const MAP_PADDING = 70;
-const LABEL_ROOM = 240;
+const MAP_SIDE = 90;
 const GRID_STEP = 5;
 
 /* How fast the place text is typed; higher is faster */
 const NOTE_SPEED = 5;
 
-/* Places with more photographs than this get three columns instead of two */
-const MAX_PHOTOS_FOR_TWO_COLUMNS = 6;
+/* The gallery always has the same number of columns */
+const GALLERY_COLUMNS = 2;
 
 const mapSection = document.getElementById('map');
 const mapSvg = document.getElementById('mapSvg');
@@ -21,6 +22,7 @@ const placeNote = document.getElementById('placeNote');
 const mapHint = document.getElementById('mapHint');
 
 let selectedId = null;
+let galleryRows = 1;
 const placeGroups = {};
 
 /* Creates an SVG element with the given attributes */
@@ -65,7 +67,7 @@ const createProjection = (bounds) => {
     const lonScale = Math.cos((middleLat * Math.PI) / 180);
     const scale = MAP_HEIGHT / (bounds.maxLat - bounds.minLat);
     const project = (lon, lat) => ({
-        x: MAP_PADDING + (lon - bounds.minLon) * lonScale * scale,
+        x: MAP_SIDE + (lon - bounds.minLon) * lonScale * scale,
         y: MAP_PADDING + (bounds.maxLat - lat) * scale
     });
     const contentWidth = (bounds.maxLon - bounds.minLon) * lonScale * scale;
@@ -83,8 +85,8 @@ const ringToPath = (ring, project) => {
 /* Faint latitude and longitude lines with small degree labels */
 const drawGrid = (bounds, projection) => {
     const { project, contentWidth } = projection;
-    const left = MAP_PADDING - 20;
-    const right = MAP_PADDING + contentWidth + 20;
+    const left = MAP_SIDE - 20;
+    const right = MAP_SIDE + contentWidth + 20;
     const top = MAP_PADDING - 20;
     const bottom = MAP_PADDING + MAP_HEIGHT + 20;
 
@@ -140,35 +142,40 @@ const createPlace = (place, project) => {
     return group;
 };
 
-const createBand = (position) => {
-    const band = document.createElement('div');
-    band.classList.add('strip-band', 'strip-band-' + position);
-    return band;
+/* Counts the rows needed by the place with the most photographs */
+const countGalleryRows = (places, photos) => {
+    let most = 0;
+    places.forEach((place) => {
+        const count = photos.filter((photo) => photo.place === place.id).length;
+        most = Math.max(most, count);
+    });
+    return Math.max(Math.ceil(most / GALLERY_COLUMNS), 1);
 };
 
-/* One photograph as a piece of film, numbered like in the archive */
-const createGalleryCell = (photo, number, place) => {
-    const cell = document.createElement('div');
-    cell.classList.add('strip-cell', 'gallery-cell');
+/* Fills the gallery with photographs and empty cells, so it always keeps the same height */
+const fillGallery = (items, place) => {
+    gallery.replaceChildren();
 
-    const frame = document.createElement('div');
-    frame.classList.add('strip-frame');
-
-    const image = document.createElement('img');
-    image.alt = photo.title || place.name;
-    image.addEventListener('load', () => {
-        requestAnimationFrame(() => cell.classList.add('is-shown'));
+    items.forEach((item, index) => {
+        const cell = createStripCell({
+            file: item.photo.file,
+            alt: item.photo.title || place.name,
+            number: item.number + 1,
+            onLoad: (loadedCell) => {
+                requestAnimationFrame(() => loadedCell.classList.add('is-shown'));
+            },
+            removeOnError: true
+        });
+        cell.classList.add('gallery-cell');
+        cell.style.transitionDelay = index * 120 + 'ms';
+        gallery.append(cell);
     });
-    image.addEventListener('error', () => cell.remove());
-    image.src = photo.file;
 
-    const label = document.createElement('span');
-    label.classList.add('strip-number');
-    label.textContent = String(number + 1).padStart(3, '0');
-
-    frame.append(image, label);
-    cell.append(createBand('top'), frame, createBand('bottom'));
-    return cell;
+    for (let i = items.length; i < GALLERY_COLUMNS * galleryRows; i++) {
+        const emptyCell = createStripCell({});
+        emptyCell.classList.add('gallery-cell', 'is-empty');
+        gallery.append(emptyCell);
+    }
 };
 
 /* Marks one place as selected (or none, with null) for both sight and screen readers */
@@ -183,7 +190,7 @@ const markSelected = (id) => {
 const clearSelection = () => {
     selectedId = null;
     markSelected(null);
-    gallery.replaceChildren();
+    fillGallery([], null);
     typeText(placeName, '');
     typeText(placeNote, '');
 };
@@ -199,14 +206,7 @@ const showPlace = (place, photos) => {
     const placePhotos = photos
         .map((photo, number) => ({ photo, number }))
         .filter((item) => item.photo.place === place.id);
-
-    gallery.replaceChildren();
-    gallery.style.setProperty('--columns', placePhotos.length > MAX_PHOTOS_FOR_TWO_COLUMNS ? 3 : 2);
-    placePhotos.forEach((item, index) => {
-        const cell = createGalleryCell(item.photo, item.number, place);
-        cell.style.transitionDelay = index * 120 + 'ms';
-        gallery.append(cell);
-    });
+    fillGallery(placePhotos, place);
 };
 
 const selectPlace = (place, photos) => {
@@ -221,7 +221,7 @@ export const buildMap = (geojson, places, photos) => {
     const rings = collectRings(geojson);
     const bounds = getBounds(rings);
     const projection = createProjection(bounds);
-    const width = MAP_PADDING * 2 + projection.contentWidth + LABEL_ROOM;
+    const width = MAP_SIDE * 2 + projection.contentWidth;
     const height = MAP_PADDING * 2 + MAP_HEIGHT;
     mapSvg.setAttribute('viewBox', '0 0 ' + width.toFixed(0) + ' ' + height);
 
@@ -240,6 +240,11 @@ export const buildMap = (geojson, places, photos) => {
         placeGroups[place.id] = group;
         mapSvg.append(group);
     });
+
+    /* Reserve the gallery's height from the start */
+    galleryRows = countGalleryRows(places, photos);
+    gallery.style.setProperty('--columns', GALLERY_COLUMNS);
+    fillGallery([], null);
 
     /* Types the hint when the map first comes into view */
     const observer = new IntersectionObserver((entries) => {
